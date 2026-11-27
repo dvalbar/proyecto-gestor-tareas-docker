@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: gestor_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass123
+      MARIADB_DATABASE: gestor_tareas
+      MARIADB_USER: gestor_user
+      MARIADB_PASSWORD: gestor_pass123
+    volumes:
+      # Volumen administrado: los datos sobreviven a la destrucción del contenedor
+      - db_data:/var/lib/mysql
+      # Script de inicialización (solo se ejecuta si el volumen está vacío)
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  web:
+    build: .
+    container_name: gestor_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: gestor_tareas
+      DB_USER: gestor_user
+      DB_PASS: gestor_pass123
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
