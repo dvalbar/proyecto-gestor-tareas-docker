@@ -1,22 +1,13 @@
 <?php
-// Se incluye al principio de toda página privada.
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Este fichero se incluye al principio de las paginas privadas
+// Sirve para que nadie entre sin haber iniciado sesion
+session_start();
 
+// Si no existe la variable de sesion, lo mandamos al login
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: index.php');
+    header("Location: index.php");
     exit;
 }
 
+// Si esta logueado cargamos la conexion a la base de datos
 require_once __DIR__ . '/db.php';
-
-// Función auxiliar para limpiar texto antes de guardarlo
-function limpiar(string $texto): string {
-    return trim(strip_tags($texto));
-}
-
-// Función auxiliar para escapar al mostrar (evita XSS)
-function e(?string $texto): string {
-    return htmlspecialchars($texto ?? '', ENT_QUOTES, 'UTF-8');
-}

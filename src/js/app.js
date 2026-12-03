@@ -1,37 +1,48 @@
-// Validación básica en cliente: campos obligatorios no vacíos
-document.querySelectorAll('form[data-validar]').forEach(function (form) {
-    form.addEventListener('submit', function (evento) {
-        let valido = true;
+// Validacion de los formularios: que los campos obligatorios no esten vacios
+// solo se aplica a los formularios que tienen data-validar
+var formularios = document.querySelectorAll("form[data-validar]");
 
-        form.querySelectorAll('[required]').forEach(function (campo) {
-            if (campo.value.trim() === '') {
-                campo.classList.add('is-invalid');
-                valido = false;
-            } else {
-                campo.classList.remove('is-invalid');
-            }
-        });
+formularios.forEach(function (form) {
+  form.addEventListener("submit", function (e) {
+    var correcto = true;
+    // Cogemos todos los campos con required
+    var campos = form.querySelectorAll("[required]");
 
-        // Si hay dos campos de contraseña, deben coincidir (registro)
-        const p1 = form.querySelector('#password');
-        const p2 = form.querySelector('#password2');
-        if (p1 && p2 && p1.value !== p2.value) {
-            p2.classList.add('is-invalid');
-            valido = false;
-        }
-
-        if (!valido) {
-            evento.preventDefault();
-            alert('Revisa los campos marcados en rojo.');
-        }
+    campos.forEach(function (campo) {
+      if (campo.value.trim() == "") {
+        // Si esta vacio se marca en rojo
+        campo.classList.add("is-invalid");
+        correcto = false;
+      } else {
+        campo.classList.remove("is-invalid");
+      }
     });
+
+    // En el registro las dos contraseñas tienen que ser iguales
+    var pass1 = form.querySelector("#password");
+    var pass2 = form.querySelector("#password2");
+    if (pass1 && pass2 && pass1.value != pass2.value) {
+      pass2.classList.add("is-invalid");
+      correcto = false;
+    }
+
+    // Si algo esta mal no se envia el formulario
+    if (!correcto) {
+      e.preventDefault();
+      alert("Revisa los campos marcados en rojo");
+    }
+  });
 });
 
-// Confirmación antes de borrar
-document.querySelectorAll('form[data-confirmar]').forEach(function (form) {
-    form.addEventListener('submit', function (evento) {
-        if (!confirm(form.dataset.confirmar)) {
-            evento.preventDefault();
-        }
-    });
+// Confirmacion antes de borrar una tarea
+// el texto del aviso esta en el data-confirmar del formulario
+var formsBorrar = document.querySelectorAll("form[data-confirmar]");
+
+formsBorrar.forEach(function (form) {
+  form.addEventListener("submit", function (e) {
+    // Si pulsa cancelar no se borra nada
+    if (!confirm(form.dataset.confirmar)) {
+      e.preventDefault();
+    }
+  });
 });

@@ -1,12 +1,258 @@
+/* Colores que uso en toda la web, asi si quiero cambiar uno lo toco aqui */
+:root {
+    --azul: #1f3a5f;
+    --azul-oscuro: #162b47;
+    --fondo: #d9dee5;
+    --texto: #1c232b;
+    --gris: #4a5560;
+    --borde: #8f99a6;
+    --verde: #2e7d32;
+    --ambar: #b26a00;
+    --rojo: #b3261e;
+}
+
+/* Estilos generales de la página */
 body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
     min-height: 100vh;
 }
 
-.card-title {
+a {
+    color: var(--azul);
+}
+
+.texto-gris {
+    color: var(--gris);
+}
+
+/* Barra de arriba con el nombre y el boton de cerrar sesión */
+.barra {
+    background: var(--azul);
+    border-bottom: 4px solid var(--azul-oscuro);
+    padding: 0.8rem 0;
+    margin-bottom: 2rem;
+}
+
+.marca {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+.marca:hover {
+    color: #ffffff;
+}
+
+/* Esto es del logo antiguo */
+.marca-icono {
+    display: none;
+}
+
+.saludo {
+    color: #dbe4f0;
+    font-size: 0.95rem;
+}
+
+.btn-salir {
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    background: transparent;
+}
+
+/* Al pasar el raton se rellena de blanco */
+.btn-salir:hover {
+    background: #ffffff;
+    color: var(--azul);
+}
+
+/* Botones */
+.btn {
+    border-radius: 2px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--azul);
+    --bs-btn-border-color: var(--azul);
+    --bs-btn-hover-bg: var(--azul-oscuro);
+    --bs-btn-hover-border-color: var(--azul-oscuro);
+    --bs-btn-active-bg: var(--azul-oscuro);
+    --bs-btn-active-border-color: var(--azul-oscuro);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--azul);
+    --bs-btn-border-color: var(--azul);
+    --bs-btn-hover-bg: var(--azul);
+    --bs-btn-hover-border-color: var(--azul);
+    --bs-btn-active-bg: var(--azul);
+    --bs-btn-active-border-color: var(--azul);
+}
+
+/* Formularios (login, registro y tareas) */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 2px;
+    border: 1px solid var(--borde);
+}
+
+/* Cuando haces click en un campo se marca en azul */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 0.15rem rgba(31, 58, 95, 0.25);
+}
+
+.alert {
+    border-radius: 2px;
+}
+
+/* Cajas blancas del login, registro y formulario de tareas */
+.caja-login,
+.caja-form {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--azul);
+    padding: 2rem;
+}
+
+.titulo-login {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 0.25rem;
+}
+
+.subtitulo-login {
+    color: var(--gris);
+    margin-bottom: 1.5rem;
+}
+
+/* El "¿No tienes cuenta? Registrate" de abajo */
+.enlace-pie {
+    text-align: center;
+    color: var(--gris);
+    margin: 1.5rem 0 0 0;
+    font-size: 0.95rem;
+}
+
+/* Panel principal con las tareas */
+.titulo-pagina {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 0.1rem;
+}
+
+/* Caja con los filtros */
+.filtros {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    padding: 0.8rem 0.5rem 0.8rem 0.3rem;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Mensaje cuando no hay ninguna tarea */
+.vacio {
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed var(--borde);
+    padding: 2.5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Cada tarea es una tarjeta, flex para que los botones queden siempre abajo */
+.tarea {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+}
+
+/* Si esta vencida le pongo el borde rojo */
+.tarea-vencida {
+    border: 2px solid var(--rojo);
+}
+
+.tarea-cuerpo {
+    flex: 1;
+    padding: 1.1rem 1.1rem 0.4rem 1.1rem;
+}
+
+.tarea-titulo {
+    font-size: 1.1rem;
+    font-weight: 700;
     word-break: break-word;
 }
 
-.is-invalid-msg {
-    color: #dc3545;
-    font-size: 0.875rem;
+/* Las completadas salen tachadas y en gris */
+.tarea-completada .tarea-titulo {
+    text-decoration: line-through;
+    color: var(--gris);
+}
+
+.tarea-descripcion {
+    color: var(--gris);
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+
+.tarea-fecha {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.fecha-vencida {
+    color: var(--rojo);
+}
+
+/* Zona de abajo con los botones de cada tarea */
+.tarea-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    border-top: 1px solid var(--borde);
+    background: #eef1f5;
+}
+
+/* Etiquetas de la asignatura y del estado */
+.etiqueta {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    border: 1px solid;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.etiqueta-asignatura {
+    background: #e8eef7;
+    border-color: var(--azul);
+    color: var(--azul);
+}
+
+/* Pendiente en amarillo */
+.etiqueta-pendiente {
+    background: #fff3d6;
+    border-color: var(--ambar);
+    color: #7a4900;
+}
+
+/* Completada en verde */
+.etiqueta-completada {
+    background: #e3f2e4;
+    border-color: var(--verde);
+    color: #1b5e20;
 }
