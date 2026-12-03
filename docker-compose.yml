@@ -1,39 +1,69 @@
+# Definimos los dos contenedores (servicios) de la aplicación
 services:
+
+  # ---------- SERVICIO 1: BASE DE DATOS ----------
   db:
+    # Imagen oficial de MariaDB descargada de Docker Hub (no hay Dockerfile propio)
     image: mariadb:11
+    # Nombre fijo del contenedor (si no, Compose le inventa uno)
     container_name: gestor_db
+    # Se reinicia solo si se cae, salvo que lo pares tú a mano
     restart: unless-stopped
+    # Variables de entorno: la imagen las lee al arrancar la primera vez
     environment:
+      # Contraseña del administrador (root) de MariaDB
       MARIADB_ROOT_PASSWORD: rootpass123
+      # Base de datos que se crea automáticamente
       MARIADB_DATABASE: gestor_tareas
+      # Usuario normal que usará la aplicación web
       MARIADB_USER: gestor_user
+      # Contraseña de ese usuario
       MARIADB_PASSWORD: gestor_pass123
     volumes:
       # Volumen administrado: los datos sobreviven a la destrucción del contenedor
       - db_data:/var/lib/mysql
       # Script de inicialización (solo se ejecuta si el volumen está vacío)
+      # ":ro" = solo lectura, el contenedor no puede modificar el fichero
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    # Comprobación de salud: Compose pregunta si MariaDB está lista de verdad
     healthcheck:
+      # Comando que se ejecuta dentro del contenedor para comprobarlo
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      # Cada cuántos segundos se repite la comprobación
       interval: 5s
+      # Tiempo máximo que se espera a la respuesta de cada comprobación
       timeout: 5s
+      # Intentos fallidos antes de darlo por "no sano"
       retries: 20
+      # Margen inicial en el que los fallos todavía no cuentan
       start_period: 10s
 
+  # ---------- SERVICIO 2: SERVIDOR WEB (PHP + APACHE) ----------
   web:
+    # Construye la imagen con el Dockerfile de esta carpeta (el punto = carpeta actual)
     build: .
+    # Nombre fijo del contenedor
     container_name: gestor_web
+    # Se reinicia solo si se cae
     restart: unless-stopped
     ports:
+      # puerto-de-tu-equipo:puerto-del-contenedor -> se entra por localhost:8080
       - "8080:80"
+    # Credenciales que lee el PHP con getenv() en db.php
     environment:
+      # Nombre del servicio de la BD (dentro de Docker se encuentran por nombre)
       DB_HOST: db
+      # Deben coincidir con las de MARIADB_* del servicio db
       DB_NAME: gestor_tareas
       DB_USER: gestor_user
       DB_PASS: gestor_pass123
+    # Orden de arranque
     depends_on:
       db:
+        # La web no arranca hasta que el healthcheck de db diga que está sana
         condition: service_healthy
 
+# Declaración de los volúmenes con nombre que usan los servicios
 volumes:
+  # Aquí Docker guarda los datos de MariaDB en tu equipo
   db_data:
